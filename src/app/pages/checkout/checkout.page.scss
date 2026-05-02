@@ -1,0 +1,766 @@
+// 🎨 Coral Color Palette Variables
+$coral-red: #ff6b6b;
+$coral-light: #ff8787;
+$coral-dark: #ee5a5a;
+$white: #fff;
+
+// 🛒 Checkout Page Styles
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #{$coral-red}, #{$coral-light});
+    --color: #{$white};
+    --border-color: #{$coral-light};
+    box-shadow: 0 2px 8px rgba($coral-red, 0.2);
+
+    ion-title {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: $white;
+    }
+
+    ion-back-button {
+      --color: #{$white};
+      &:hover { --color: rgba(#{$white}, 0.8); }
+    }
+  }
+}
+
+ion-content {
+  --background: #f5f5f5;
+  --padding-start: 0;
+  --padding-end: 0;
+
+  &.checkout-page {
+    padding-bottom: 140px;
+    padding-top: 4px;
+  }
+}
+
+// ════════════════════════════════════════════
+// 📐 TWO-COLUMN LAYOUT
+// ════════════════════════════════════════════
+.checkout-layout {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1rem;
+  padding-top: 0;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: stretch;
+
+  // Left: normal scroll with the page
+  .checkout-left {
+    flex: 0 0 52%;
+    max-width: 600px;
+    min-width: 0;
+  }
+
+  // Right: scrollable tracking panel (matches left column height)
+  .checkout-right {
+    flex: 1 1 auto;
+    min-width: 320px;
+    max-height: calc(100vh - 140px); // leave room for bottom bar
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+
+    // hide scrollbar visually but keep it functional
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+// ════════════════════════════════════════════
+// 🗺️ PARCEL TRACKING PANEL
+// ════════════════════════════════════════════
+.tracking-panel {
+  background: $white;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba($coral-red, 0.13);
+  border: 1px solid rgba($coral-light, 0.22);
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  min-height: 400px;
+  margin-top: 0.25rem;
+
+  // hide scrollbar but keep scrollable
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar { display: none; }
+
+  // ── Header ──────────────────────────────
+  .tracking-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, $coral-red 0%, $coral-light 100%);
+
+    .tracking-header-icon {
+      background: rgba($white, 0.22);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      ion-icon { color: $white; font-size: 1.3rem; }
+    }
+
+    .tracking-title {
+      margin: 0;
+      color: $white;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .tracking-subtitle {
+      margin: 0;
+      color: rgba($white, 0.8);
+      font-size: 0.78rem;
+    }
+
+    .tracking-badge {
+      margin-left: auto;
+      background: rgba($white, 0.2);
+      color: $white;
+      border-radius: 20px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background: #7cfc00;
+        border-radius: 50%;
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+    }
+  }
+
+  // ── Map ─────────────────────────────────
+  .map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+
+    .map-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    // Floating delivery parcel pin overlay
+    .map-truck-pin {
+      position: absolute;
+      top: 38%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      background: $coral-red;
+      color: $white;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba($coral-red, 0.5);
+      border: 2px solid $white;
+      animation: bounce 2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 10;
+
+      ion-icon { font-size: 1.1rem; }
+    }
+  }
+
+  // ── Timeline ────────────────────────────
+  .delivery-timeline {
+    padding: 1.1rem 1.25rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    .timeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+
+      .step-icon {
+        flex-shrink: 0;
+        ion-icon {
+          font-size: 1.35rem;
+          color: rgba($coral-light, 0.35);
+        }
+      }
+
+      .step-info {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0.15rem;
+
+        .step-label {
+          font-size: 0.88rem;
+          font-weight: 600;
+          color: rgba($coral-dark, 0.45);
+        }
+
+        .step-time {
+          font-size: 0.75rem;
+          color: rgba($coral-dark, 0.4);
+        }
+      }
+
+      // Done state
+      &.done {
+        .step-icon ion-icon { color: $coral-red; }
+        .step-label { color: $coral-dark; }
+        .step-time { color: rgba($coral-dark, 0.65); }
+      }
+
+      // Active/current state
+      &.active {
+        .step-icon ion-icon {
+          color: $coral-red;
+          animation: pulse-icon 1.5s ease-in-out infinite;
+        }
+        .step-label {
+          color: $coral-red;
+          font-weight: 700;
+        }
+        .step-time { color: $coral-light; }
+      }
+    }
+
+    // Vertical connector lines
+    .timeline-connector {
+      width: 2px;
+      height: 22px;
+      background: rgba($coral-light, 0.25);
+      margin-left: 10px; // align under icon center
+
+      &.done { background: $coral-red; }
+      &.active {
+        background: linear-gradient(to bottom, $coral-red, rgba($coral-light, 0.3));
+      }
+    }
+  }
+
+  // ── Courier Row ─────────────────────────
+  .courier-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid rgba($coral-light, 0.2);
+    margin-top: 0.5rem;
+
+    .courier-avatar {
+      background: rgba($coral-light, 0.15);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      ion-icon { color: $coral-red; font-size: 1.2rem; }
+    }
+
+    .courier-info {
+      display: flex;
+      flex-direction: column;
+
+      .courier-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: $coral-dark;
+      }
+
+      .courier-id {
+        font-size: 0.75rem;
+        color: rgba($coral-dark, 0.55);
+      }
+    }
+
+    .courier-call {
+      margin-left: auto;
+      background: linear-gradient(135deg, $coral-red, $coral-light);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba($coral-red, 0.3);
+      transition: transform 0.2s;
+
+      ion-icon { color: $white; font-size: 1rem; }
+
+      &:hover { transform: scale(1.1); }
+    }
+  }
+
+  // ── Destination Row ──────────────────────
+  .destination-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.25rem 1rem;
+    background: rgba($coral-light, 0.07);
+
+    .dest-icon {
+      color: $coral-red;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .dest-text {
+      font-size: 0.8rem;
+      color: rgba($coral-dark, 0.7);
+      line-height: 1.4;
+    }
+  }
+}
+
+// ════════════════════════════════════════════
+// 📄 Page Title
+// ════════════════════════════════════════════
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, $coral-red, $coral-light);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.25rem 0 1rem 0;
+  padding-left: 0.5rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 70%;
+    background: linear-gradient(180deg, $coral-red, $coral-light);
+    border-radius: 2px;
+  }
+}
+
+// ════════════════════════════════════════════
+// 🗺️ Address Card
+// ════════════════════════════════════════════
+.address-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba($coral-light, 0.15);
+  margin-bottom: 1rem;
+  border: 1px solid rgba($coral-light, 0.2);
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 1rem;
+    --padding-end: 1rem;
+
+    ion-icon[name="location-outline"] {
+      color: $coral-red;
+      font-size: 1.5rem;
+      margin-right: 0.75rem;
+    }
+
+    ion-label {
+      h3 {
+        font-weight: 600;
+        background: linear-gradient(135deg, $coral-red, $coral-light);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.25rem;
+      }
+
+      p {
+        color: rgba($coral-dark, 0.7);
+        font-size: 0.9rem;
+        margin: 0.25rem 0;
+        &.address { line-height: 1.4; }
+      }
+    }
+
+    ion-note {
+      color: $coral-light;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    ion-button {
+      --color: #{$coral-red};
+      &:hover { --color: #{$coral-dark}; }
+    }
+  }
+
+  ion-list {
+    background: white;
+    padding: 0 1rem 1rem 1rem;
+
+    ion-item {
+      --padding-start: 0;
+      margin-bottom: 0.75rem;
+
+      ion-label {
+        color: rgba($coral-dark, 0.8);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      ion-input {
+        --color: #{$coral-dark};
+        --placeholder-color: rgba(#{$coral-light}, 0.5);
+        border: 1px solid rgba($coral-light, 0.3);
+        border-radius: 8px;
+        padding: 0.5rem;
+        margin-top: 0.25rem;
+        &:focus { border-color: $coral-red; }
+      }
+    }
+  }
+}
+
+// ════════════════════════════════════════════
+// 🏪 Store Card
+// ════════════════════════════════════════════
+.store-card {
+  background: $white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba($coral-light, 0.15);
+  margin-bottom: 1rem;
+  border: 1px solid rgba($coral-light, 0.2);
+
+  .store-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+
+    strong {
+      background: linear-gradient(135deg, $coral-red, $coral-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 600;
+    }
+
+    .mall-badge {
+      background: linear-gradient(135deg, $coral-red, $coral-light);
+      color: $white;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  }
+
+  .fulfilled {
+    color: rgba($coral-dark, 0.7);
+    font-size: 0.85rem;
+  }
+
+  .product-line {
+    --padding-start: 1rem;
+    --padding-end: 1rem;
+    margin: 0.5rem 0;
+
+    ion-thumbnail {
+      --size: 80px;
+      --border-radius: 10px;
+      margin-right: 1rem;
+      border: 2px solid rgba($coral-light, 0.2);
+    }
+
+    .prod-title {
+      font-weight: 600;
+      background: linear-gradient(135deg, $coral-red, $coral-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+
+      .price { color: $coral-red; font-weight: 700; font-size: 1.1rem; }
+      .old-price { color: rgba($coral-dark, 0.5); text-decoration: line-through; font-size: 0.9rem; }
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+
+      ion-button {
+        --background: #{$white};
+        --color: #{$coral-red};
+        --border-color: #{$coral-light};
+        --border-width: 1px;
+        --border-radius: 6px;
+        width: 32px;
+        height: 32px;
+        &:hover { --background: rgba(#{$coral-light}, 0.1); --border-color: #{$coral-red}; }
+      }
+
+      .qty { font-weight: 600; color: $coral-dark; min-width: 30px; text-align: center; }
+    }
+
+    ion-button[slot="end"] {
+      --color: #{$coral-red};
+      &:hover { --color: #{$coral-dark}; }
+    }
+  }
+
+  ion-checkbox {
+    --border-color: #{$coral-light};
+    --background-checked: #{$coral-red};
+    --checkmark-color: #{$white};
+    &:hover { --border-color: #{$coral-red}; }
+  }
+
+  ion-input[placeholder*="Voucher"] {
+    --color: #{$coral-dark};
+    --placeholder-color: rgba(#{$coral-light}, 0.6);
+    border: 1px solid rgba($coral-light, 0.3);
+    border-radius: 8px;
+    padding: 0.5rem;
+    &:focus { border-color: $coral-red; }
+  }
+
+  ion-textarea {
+    --color: #{$coral-dark};
+    --placeholder-color: rgba(#{$coral-light}, 0.6);
+    border: 1px solid rgba($coral-light, 0.3);
+    border-radius: 8px;
+    padding: 0.5rem;
+    min-height: 80px;
+    &:focus { border-color: $coral-red; }
+  }
+}
+
+// ════════════════════════════════════════════
+// 📦 Cards (Shipping, Payment, Details)
+// ════════════════════════════════════════════
+ion-card {
+  background: $white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba($coral-light, 0.15);
+  margin-bottom: 1rem;
+  border: 1px solid rgba($coral-light, 0.2);
+  --background: #fff;
+
+  ion-card-header {
+    ion-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, $coral-red, $coral-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  ion-item {
+    --background: transparent;
+    h3 { font-weight: 600; color: $coral-dark; }
+    p {
+      color: rgba($coral-dark, 0.7);
+      font-size: 0.9rem;
+      &.muted { opacity: 0.8; }
+      &.note { font-size: 0.85rem; font-style: italic; }
+    }
+    ion-note { color: $coral-red; font-weight: 600; }
+  }
+
+  ion-radio-group {
+    ion-item {
+      ion-label { color: $coral-dark; font-weight: 500; }
+      ion-radio {
+        --color: #{$coral-light};
+        --color-checked: #{$coral-red};
+        &::part(container) { border-color: $coral-light; }
+      }
+    }
+
+    .installments {
+      padding: 0.75rem 1rem;
+      background: rgba($coral-light, 0.1);
+      border-radius: 8px;
+      margin: 0.5rem 1rem;
+      small { color: rgba($coral-dark, 0.8); line-height: 1.5; }
+    }
+  }
+
+  .total-line {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgba($coral-light, 0.3);
+
+    ion-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, $coral-red, $coral-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    ion-note {
+      font-size: 1.3rem;
+      strong { color: $coral-red; }
+    }
+  }
+}
+
+// ════════════════════════════════════════════
+// 📌 Bottom Checkout Bar
+// ════════════════════════════════════════════
+.checkout-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: $white;
+  border-top: 2px solid rgba($coral-light, 0.3);
+  box-shadow: 0 -4px 12px rgba($coral-red, 0.15);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+
+  .left {
+    .total-label { color: rgba($coral-dark, 0.7); font-size: 0.85rem; margin-bottom: 0.25rem; }
+
+    .total-amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, $coral-red, $coral-light);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .saved { color: $coral-red; font-size: 0.85rem; font-weight: 600; }
+  }
+
+  .right {
+    ion-button {
+      --background: linear-gradient(135deg, #{$coral-red}, #{$coral-light});
+      --background-hover: linear-gradient(135deg, #{$coral-dark}, #{$coral-red});
+      --color: #{$white};
+      --border-radius: 12px;
+      --padding-start: 2rem;
+      --padding-end: 2rem;
+      --box-shadow: 0 4px 12px rgba(#{$coral-red}, 0.3);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      text-transform: none;
+      height: 50px;
+
+      &:hover {
+        --box-shadow: 0 6px 16px rgba(#{$coral-red}, 0.4);
+        transform: translateY(-2px);
+      }
+
+      &:active { transform: translateY(0); }
+
+      &[disabled] {
+        --background: rgba(#{$coral-light}, 0.4);
+        --color: rgba(#{$white}, 0.7);
+        opacity: 0.6;
+      }
+    }
+  }
+}
+
+// ════════════════════════════════════════════
+// 📱 Responsive
+// ════════════════════════════════════════════
+@media (max-width: 1023px) {
+  .checkout-layout {
+    flex-direction: column;
+
+    .checkout-left { flex: none; max-width: 100%; width: 100%; }
+    .checkout-right { flex: none; width: 100%; position: static; }
+  }
+}
+
+@media (max-width: 576px) {
+  .checkout-bottom {
+    padding: 0.75rem;
+
+    .left .total-amount { font-size: 1.3rem; }
+
+    .right ion-button {
+      --padding-start: 1.5rem;
+      --padding-end: 1.5rem;
+      font-size: 1rem;
+      height: 45px;
+    }
+  }
+}
+
+// ════════════════════════════════════════════
+// ✨ Animations
+// ════════════════════════════════════════════
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50%       { transform: translate(-50%, -50%) translateY(-8px); }
+}
+
+@keyframes pulse-icon {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+// ════════════════════════════════════════════
+// 🎨 Global Overrides
+// ════════════════════════════════════════════
+ion-list { --background: #fff; background: #fff; }
+ion-item { --background: #fff; --color: #111; }
+ion-content { --background: #f5f5f5; }
+
+:host { background: #f5f5f5; display: block; width: 100%; }
+
+ion-button, ion-item, ion-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+ion-content::part(scroll) {
+  &::-webkit-scrollbar { width: 8px; }
+  &::-webkit-scrollbar-track { background: $white; }
+  &::-webkit-scrollbar-thumb {
+    background: $coral-light;
+    border-radius: 10px;
+    &:hover { background: $coral-red; }
+  }
+}

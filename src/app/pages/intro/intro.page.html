@@ -1,0 +1,55 @@
+<ion-header translucent>
+  <ion-toolbar color="transparent">
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="goToLogin()">Skip</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="intro-content">
+  <ion-slides pager="false" [options]="slideOpts" class="intro-slides" (ionSlideDidChange)="updateActiveSlide($event)">
+
+    <!-- 🖼️ SLIDE 1 -->
+    <ion-slide>
+      <div class="slide">
+        <!-- INPUT YOUR PICTURE HERE -->
+        <img src="assets/images/meow.jpeg" alt="Intro 1" class="slide-image" />
+        <h2>Welcome to <span class="brand">ShoFastion</span></h2>
+        <p>Discover the latest trends and shop your favorite fashion anytime, anywhere.</p>
+      </div>
+    </ion-slide>
+
+    <!-- 🖼️ SLIDE 2 -->
+    <ion-slide>
+      <div class="slide">
+        <!-- INPUT YOUR PICTURE HERE -->
+        <img src="assets/images/meow1.jpeg" alt="Intro 2" class="slide-image" />
+        <h2>Fast & Easy Checkout</h2>
+        <p>Experience a smooth and secure shopping experience with one-tap checkout.</p>
+      </div>
+    </ion-slide>
+
+    <!-- 🖼️ SLIDE 3 -->
+    <ion-slide>
+      <div class="slide">
+        <!-- INPUT YOUR PICTURE HERE -->
+        <img src="assets/images/meow2.jpeg" alt="Intro 3" class="slide-image" />
+        <h2>Start Your Journey</h2>
+        <p>Join thousands of happy shoppers and enjoy exclusive deals today!</p>
+
+        <ion-button expand="block" class="start-btn" (click)="goToLogin()">
+          Get Started
+        </ion-button>
+      </div>
+    </ion-slide>
+
+  </ion-slides>
+
+  <!-- 🔘 Custom Animated Dots -->
+  <div class="progress-dots">
+    <div class="dot" [class.active]="activeSlide === 0"></div>
+    <div class="dot" [class.active]="activeSlide === 1"></div>
+    <div class="dot" [class.active]="activeSlide === 2"></div>
+  </div>
+</ion-content>
+

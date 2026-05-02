@@ -1,0 +1,309 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Checkout</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding checkout-page">
+  <!-- Two-column desktop layout wrapper -->
+  <div class="checkout-layout">
+
+    <!-- LEFT COLUMN: all existing checkout content -->
+    <div class="checkout-left">
+      <h2 class="page-title">Checkout</h2>
+
+      <!-- Address / Recipient -->
+      <ion-card class="address-card">
+        <ion-item lines="none">
+          <ion-icon name="location-outline" slot="start"></ion-icon>
+          <ion-label>
+            <h3 *ngIf="!editingAddress">{{ shipping.fullName }}</h3>
+            <p *ngIf="!editingAddress">{{ shipping.phone }}</p>
+            <p *ngIf="!editingAddress" class="address">{{ shipping.address }}</p>
+          </ion-label>
+          <ion-note slot="end" color="medium">Default</ion-note>
+          <ion-buttons slot="end">
+            <ion-button *ngIf="!editingAddress" fill="clear" (click)="startEditAddress()">
+              <ion-icon name="pencil-outline"></ion-icon>
+            </ion-button>
+            <ng-container *ngIf="editingAddress">
+              <ion-button fill="clear" color="primary" (click)="saveAddress()">Save</ion-button>
+              <ion-button fill="clear" color="medium" (click)="cancelEdit()">Cancel</ion-button>
+            </ng-container>
+          </ion-buttons>
+        </ion-item>
+
+        <ion-list *ngIf="editingAddress">
+          <ion-item lines="none">
+            <ion-label position="stacked">Full name</ion-label>
+            <ion-input [(ngModel)]="shipping.fullName" placeholder="Full name"></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label position="stacked">Phone</ion-label>
+            <ion-input [(ngModel)]="shipping.phone" placeholder="Phone"></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label position="stacked">Address</ion-label>
+            <ion-input [(ngModel)]="shipping.address" placeholder="Street, Building, Unit"></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label position="stacked">City</ion-label>
+            <ion-input [(ngModel)]="shipping.city" placeholder="City"></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label position="stacked">Postal / ZIP</ion-label>
+            <ion-input [(ngModel)]="shipping.postal" placeholder="Postal code"></ion-input>
+          </ion-item>
+        </ion-list>
+      </ion-card>
+
+      <!-- Store / Product Block -->
+      <ion-card class="store-card">
+        <ion-item lines="none">
+          <ion-label>
+            <div class="store-line">
+              <strong>Shofashion Official Store</strong>
+              <span class="mall-badge">Shofashion Mall</span>
+            </div>
+            <div class="fulfilled">Fulfilled by Shofashion</div>
+          </ion-label>
+        </ion-item>
+
+        <ion-list>
+          <ion-item *ngFor="let it of items" class="product-line">
+            <ion-thumbnail slot="start">
+              <img [src]="it.selectedImage" [alt]="it.name">
+            </ion-thumbnail>
+            <ion-label>
+              <h3 class="prod-title">{{ it.name }}</h3>
+              <div class="price-row">
+                <span class="price">₱{{ it.price | number }}</span>
+                <span class="old-price" *ngIf="it.oldPrice">₱{{ it.oldPrice | number }}</span>
+              </div>
+              <div class="qty-controls">
+                <ion-button size="small" fill="outline" (click)="changeQty(it, -1)">-</ion-button>
+                <span class="qty">{{ it.quantity }}</span>
+                <ion-button size="small" fill="outline" (click)="changeQty(it, 1)">+</ion-button>
+              </div>
+            </ion-label>
+            <ion-button fill="clear" color="danger" slot="end" (click)="removeItem(it)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-list>
+
+        <ion-item lines="none">
+          <ion-checkbox slot="start" [(ngModel)]="liabilityProtection"></ion-checkbox>
+          <ion-label>Product Liability Protection (₱{{ liabilityFee }})</ion-label>
+        </ion-item>
+
+        <ion-item>
+          <ion-input placeholder="Shop Voucher (enter amount e.g. 50)" [(ngModel)]="voucherCode"></ion-input>
+          <ion-button slot="end" (click)="applyVoucher()">Apply</ion-button>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Message for Seller (optional)</ion-label>
+          <ion-textarea [(ngModel)]="messageForSeller" placeholder="Add a note for the seller"></ion-textarea>
+        </ion-item>
+      </ion-card>
+
+      <!-- Shipping Options -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Shipping</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item lines="none">
+            <ion-label>
+              <h3>{{ shippingOption.label }}</h3>
+              <p class="muted">{{ shippingOption.estimate }}</p>
+              <p class="note">{{ shippingOption.note }}</p>
+            </ion-label>
+            <ion-note slot="end">₱{{ shippingOption.cost | number }}</ion-note>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Payment Methods -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Payment</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-radio-group [(ngModel)]="paymentMethod">
+            <ion-item>
+              <ion-label>Cash on Delivery</ion-label>
+              <ion-radio slot="end" value="cod"></ion-radio>
+            </ion-item>
+            <ion-item>
+              <ion-label>ShofasionPay (Wallet)</ion-label>
+              <ion-radio slot="end" value="shofasion"></ion-radio>
+            </ion-item>
+            <ion-item>
+              <ion-label>ShofasionLater (₱2,500 limit)</ion-label>
+              <ion-radio slot="end" value="later"></ion-radio>
+            </ion-item>
+            <div class="installments" *ngIf="paymentMethod === 'later'">
+              <small>0% interest plans: ₱270 x 1 month | ₱90 x 3 months | ₱58.36 x 6 months</small>
+            </div>
+            <ion-item>
+              <ion-label>MariBank</ion-label>
+              <ion-radio slot="end" value="maribank"></ion-radio>
+            </ion-item>
+            <ion-item>
+              <ion-label>Credit / Debit Card</ion-label>
+              <ion-radio slot="end" value="card"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Payment Details -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Payment Details</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-list>
+            <ion-item>
+              <ion-label>Merchandise Subtotal</ion-label>
+              <ion-note slot="end">₱{{ merchandiseSubtotal | number }}</ion-note>
+            </ion-item>
+            <ion-item>
+              <ion-label>Shipping Subtotal</ion-label>
+              <ion-note slot="end">₱{{ shippingOption.cost | number }}</ion-note>
+            </ion-item>
+            <ion-item>
+              <ion-label>Shipping Discount</ion-label>
+              <ion-note slot="end">-₱{{ shippingDiscount | number }}</ion-note>
+            </ion-item>
+            <ion-item>
+              <ion-label>Product Liability</ion-label>
+              <ion-note slot="end">₱{{ liabilityProtection ? liabilityFee : 0 }}</ion-note>
+            </ion-item>
+            <ion-item lines="none" class="total-line">
+              <ion-label>Total Payment</ion-label>
+              <ion-note slot="end"><strong>₱{{ total | number }}</strong></ion-note>
+            </ion-item>
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+
+      <div style="height:120px"></div>
+    </div><!-- /checkout-left -->
+
+    <!-- RIGHT COLUMN: Parcel Tracking Map -->
+    <div class="checkout-right">
+      <div class="tracking-panel">
+
+        <!-- Panel Header -->
+        <div class="tracking-header">
+          <div class="tracking-header-icon">
+            <ion-icon name="navigate-outline"></ion-icon>
+          </div>
+          <div>
+            <h3 class="tracking-title">Parcel Tracker</h3>
+            <p class="tracking-subtitle">Live delivery route</p>
+          </div>
+          <div class="tracking-badge">
+            <span class="pulse-dot"></span>
+            Live
+          </div>
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div class="map-wrapper">
+          <iframe
+            class="map-iframe"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30793.13345892661!2d121.63541!3d18.35634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3375d9ca62a28b39%3A0x9e35dbaa3c91a4c5!2sAparri%2C%20Cagayan!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph">
+          </iframe>
+          <div class="map-truck-pin" title="Your parcel is here">
+            <ion-icon name="cube-outline"></ion-icon>
+          </div>
+        </div>
+
+        <!-- Delivery Status Timeline -->
+        <div class="delivery-timeline">
+          <div class="timeline-step done">
+            <div class="step-icon"><ion-icon name="checkmark-circle"></ion-icon></div>
+            <div class="step-info">
+              <span class="step-label">Order Placed</span>
+              <span class="step-time">Today, 10:24 AM</span>
+            </div>
+          </div>
+          <div class="timeline-connector done"></div>
+
+          <div class="timeline-step done">
+            <div class="step-icon"><ion-icon name="checkmark-circle"></ion-icon></div>
+            <div class="step-info">
+              <span class="step-label">Packed &amp; Ready</span>
+              <span class="step-time">Today, 11:05 AM</span>
+            </div>
+          </div>
+          <div class="timeline-connector active"></div>
+
+          <div class="timeline-step active">
+            <div class="step-icon"><ion-icon name="car-outline"></ion-icon></div>
+            <div class="step-info">
+              <span class="step-label">Out for Delivery</span>
+              <span class="step-time">ETA: 2–3 hrs</span>
+            </div>
+          </div>
+          <div class="timeline-connector"></div>
+
+          <div class="timeline-step">
+            <div class="step-icon"><ion-icon name="home-outline"></ion-icon></div>
+            <div class="step-info">
+              <span class="step-label">Delivered</span>
+              <span class="step-time">Estimated 8–10 Nov</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Courier Info -->
+        <div class="courier-row">
+          <div class="courier-avatar">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+          <div class="courier-info">
+            <span class="courier-name">Rider: Jun D.</span>
+            <span class="courier-id">Shofashion Logistics · #SFL-48291</span>
+          </div>
+          <a class="courier-call" href="tel:09171234567">
+            <ion-icon name="call-outline"></ion-icon>
+          </a>
+        </div>
+
+        <!-- Destination -->
+        <div class="destination-row">
+          <ion-icon name="location" class="dest-icon"></ion-icon>
+          <span class="dest-text">165 Zone-6, Bulala Sur, Aparri, Cagayan 1970</span>
+        </div>
+
+      </div><!-- /tracking-panel -->
+    </div><!-- /checkout-right -->
+
+  </div><!-- /checkout-layout -->
+</ion-content>
+
+<!-- Bottom sticky bar -->
+<div class="checkout-bottom">
+  <div class="left">
+    <div class="total-label">Total</div>
+    <div class="total-amount">₱{{ total | number }}</div>
+    <div class="saved">Saved ₱{{ saved | number }}</div>
+  </div>
+  <div class="right">
+    <ion-button fill="solid" style="--background: #ff6b6b; --border-radius: 8px; --color: #fff;"
+      (click)="placeOrder()" [disabled]="items.length === 0">
+      Place Order
+    </ion-button>
+  </div>
+</div>

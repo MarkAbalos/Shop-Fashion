@@ -1,0 +1,343 @@
+// ── Variables ────────────────────────────────
+$coral-red:   #ff6b6b;
+$coral-light: #ff8787;
+$coral-dark:  #ee5a5a;
+$white:       #fff;
+$bg:          #f7f7f8;
+
+// ── Header ───────────────────────────────────
+ion-header ion-toolbar {
+  --background: linear-gradient(135deg, #{$coral-red}, #{$coral-light});
+  --color: #{$white};
+  box-shadow: 0 2px 10px rgba($coral-red, 0.25);
+
+  ion-title {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: $white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .title-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba($white, 0.25);
+      color: $white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 20px;
+      padding: 1px 8px;
+      min-width: 22px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+  }
+
+  ion-back-button { --color: #{$white}; }
+
+  .clear-btn {
+    --color: #{$white};
+    --background-hover: rgba(#{$white}, 0.15);
+    --border-radius: 50%;
+  }
+}
+
+// ── Content ──────────────────────────────────
+.wishlist-content {
+  --background: #{$bg};
+}
+
+.wishlist-wrapper {
+  padding: 0 14px 120px;
+}
+
+// ── Empty State ───────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 2rem;
+  text-align: center;
+
+  .empty-icon-wrap {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba($coral-light, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+
+    .empty-heart {
+      font-size: 3.5rem;
+      color: $coral-red;
+      animation: heartbeat 2.2s ease-in-out infinite;
+    }
+  }
+
+  .empty-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $coral-dark;
+    margin: 0 0 0.5rem;
+  }
+
+  .empty-sub {
+    color: rgba($coral-dark, 0.6);
+    font-size: 0.95rem;
+    max-width: 260px;
+    line-height: 1.5;
+    margin-bottom: 1.75rem;
+  }
+
+  .browse-btn {
+    --background: linear-gradient(135deg, #{$coral-red}, #{$coral-light});
+    --color: #{$white};
+    --border-radius: 50px;
+    --padding-start: 1.5rem;
+    --padding-end: 1.5rem;
+    --box-shadow: 0 4px 14px rgba(#{$coral-red}, 0.35);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: none;
+    height: 46px;
+  }
+}
+
+// ── Filter / Sort Bar ─────────────────────────
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px 10px;
+
+  .item-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba($coral-dark, 0.6);
+  }
+
+  .sort-chips {
+    display: flex;
+    gap: 6px;
+
+    .chip {
+      background: $white;
+      border: 1px solid rgba($coral-light, 0.4);
+      color: rgba($coral-dark, 0.7);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &.active {
+        background: $coral-red;
+        border-color: $coral-red;
+        color: $white;
+      }
+
+      &:hover:not(.active) {
+        border-color: $coral-red;
+        color: $coral-red;
+      }
+    }
+  }
+}
+
+// ── Product Grid ──────────────────────────────
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 14px;
+}
+
+// ── Product Card ──────────────────────────────
+.product-card {
+  background: $white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba($coral-light, 0.13);
+  border: 1px solid rgba($coral-light, 0.15);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba($coral-red, 0.18);
+  }
+
+  // Image area
+  .card-img-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; // square
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba($coral-light, 0.07);
+
+    .card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    &:hover .card-img {
+      transform: scale(1.07);
+    }
+
+    // Heart / remove button
+    .heart-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: $white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      transition: transform 0.2s, background 0.2s;
+
+      ion-icon {
+        color: $coral-red;
+        font-size: 1rem;
+      }
+
+      &:hover {
+        background: $coral-red;
+        transform: scale(1.12);
+        ion-icon { color: $white; }
+      }
+    }
+
+    // Discount badge
+    .discount-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: $coral-red;
+      color: $white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 3px 7px;
+    }
+  }
+
+  // Info area
+  .card-info {
+    padding: 10px 12px 6px;
+    flex: 1;
+    cursor: pointer;
+
+    .card-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.35;
+      margin: 0 0 6px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      .card-price {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: $coral-red;
+      }
+
+      .card-old-price {
+        font-size: 0.75rem;
+        color: rgba(#222, 0.4);
+        text-decoration: line-through;
+      }
+    }
+  }
+
+  // Add to Cart button
+  .add-cart-btn {
+    margin: 6px 10px 10px;
+    background: linear-gradient(135deg, $coral-red, $coral-light);
+    color: $white;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 3px 10px rgba($coral-red, 0.3);
+    letter-spacing: 0.2px;
+
+    ion-icon { font-size: 1rem; }
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// ── Animations ────────────────────────────────
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.2); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.15); }
+  56%       { transform: scale(1); }
+}
+
+// ── Responsive ────────────────────────────────
+@media (min-width: 600px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 18px;
+  }
+  .wishlist-wrapper { padding: 0 20px 120px; }
+}
+
+@media (min-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+// ── Scrollbar ─────────────────────────────────
+ion-content::part(scroll) {
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: $bg; }
+  &::-webkit-scrollbar-thumb {
+    background: rgba($coral-light, 0.5);
+    border-radius: 10px;
+    &:hover { background: $coral-red; }
+  }
+}

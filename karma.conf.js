@@ -20,7 +20,9 @@ module.exports = function (config) {
       reports: ['html', 'lcovonly', 'text-summary'],
       fixWebpackSourcePaths: true
     },
-    reporters: ['progress', 'kjhtml'],
+  // Use only the progress reporter in automated / headless runs to avoid
+  // the HTML reporter blocking test completion in headless environments.
+  reporters: ['progress'],
     port: 9876,
     colors: true,
     logLevel: config.LOG_INFO,

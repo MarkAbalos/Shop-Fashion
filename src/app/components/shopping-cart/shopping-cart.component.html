@@ -1,0 +1,74 @@
+<div class="cart-overlay" [class.show]="open" (click)="close.emit()"></div>
+
+<div class="cart-panel" [class.open]="open">
+
+  <div class="cart-header">
+    <div class="left-group">
+      <ion-button class="back-btn" fill="clear" (click)="close.emit()">
+        <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <h2>Cart <span class="badge" *ngIf="items.length > 0">{{ items.length }}</span></h2>
+    </div>
+    <ion-button fill="clear" (click)="close.emit()">
+      <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div class="cart-content">
+
+    <div class="empty-cart" *ngIf="items.length === 0">
+      <ion-icon name="cart-outline"></ion-icon>
+      <p>Your cart is empty</p>
+      <span>Browse and add items to get started</span>
+    </div>
+
+    <div class="cart-items" *ngIf="items.length > 0">
+      <div class="cart-item" *ngFor="let item of items">
+
+        <div class="item-check">
+          <div class="check-circle checked"></div>
+        </div>
+
+        <img [src]="item.selectedImage" [alt]="item.name" class="cart-item-image">
+
+        <div class="cart-item-details">
+          <h4>{{ item.name }}</h4>
+          <p class="cart-item-color" *ngIf="item.selectedColor">
+            Color: <strong>{{ item.selectedColor }}</strong>
+          </p>
+          <div class="item-bottom-row">
+              <p class="cart-item-price">₱{{ item.price.toLocaleString() }}</p>
+
+              <div class="qty-stepper">
+                <button type="button" class="qty-action minus" (click)="decrease(item)">-</button>
+                <div class="qty-value">{{ item.quantity }}</div>
+                <button type="button" class="qty-action plus" (click)="increase(item)">+</button>
+              </div>
+            </div>
+          <div class="item-delete" (click)="remove(item)">
+            <ion-icon name="trash-outline"></ion-icon>
+            Remove
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cart-footer" *ngIf="items.length > 0">
+    <div class="cart-total">
+      <div class="total-left">
+        <span class="total-label">Total</span>
+        <span class="total-sub">{{ items.length }} item{{ items.length !== 1 ? 's' : '' }}</span>
+      </div>
+      <span class="total-amount">₱{{ total.toLocaleString() }}</span>
+    </div>
+
+    <div class="footer-actions">
+      <div class="btn-clear" (click)="clearAll()">Clear</div>
+      <div class="btn-checkout" (click)="proceed()">Checkout</div>
+    </div>
+  </div>
+
+</div>

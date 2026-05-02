@@ -1,0 +1,139 @@
+ion-header {
+  --background: transparent;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+ion-toolbar {
+  --background: transparent;
+  color: #ff6b81;
+}
+
+ion-button {
+  font-weight: 600;
+  color: #ff6b81;
+}
+
+/* 💎 Main Content */
+ion-content.intro-content {
+  --background: linear-gradient(180deg, #fff 70%, #ffe4ec);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+ion-slides {
+  height: 100%;
+}
+
+.slide {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.slide-image {
+  width: 250px;
+  max-width: 80%;
+  margin: 60px auto 30px;
+  display: block;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+}
+
+/* Titles */
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.brand {
+  color: #ff6b81;
+}
+
+/* Paragraphs */
+p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+/* Get Started Button */
+.start-btn {
+  --background: linear-gradient(90deg, #ff6b81, #ff9b6b);
+  border-radius: 50px;
+  font-weight: 600;
+  height: 50px;
+  box-shadow: 0 6px 15px rgba(255, 107, 129, 0.4);
+  text-transform: capitalize;
+  color:#fff;
+}
+
+/* Pager Dots */
+ion-slides::part(pagination) {
+  bottom: 50px;
+}
+
+.swiper-pagination-bullet {
+  background: #ff6b81 !important;
+  opacity: 0.4;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .slide-image {
+    width: 180px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+}
+/* 🔘 Animated Progress Dots */
+.progress-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #999;
+  background: transparent;
+  transition: all 0.4s ease;
+  animation: pulseOff 3s infinite;
+}
+
+.dot.active {
+  background: #ff6b81;
+  border-color: #ff6b81;
+  transform: scale(1.2);
+  animation: pulseOn 1.5s infinite;
+}
+
+@keyframes pulseOn {
+  0%, 100% { transform: scale(1.1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+@keyframes pulseOff {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+}
+

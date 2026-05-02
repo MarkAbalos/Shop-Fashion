@@ -1,0 +1,70 @@
+<ion-content class="signup-page" fullscreen>
+  <div class="background-gradient"></div>
+
+  <div class="signup-wrapper">
+    <div class="signup-container animate-fadein">
+      <div class="logo-section">
+        <img src="assets/images/logoo.png" alt="ShoFashion Logo" class="app-logo" />
+        <h1 class="logo-text">ShoFashion</h1>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSignup()">
+        <ion-item lines="none">
+          <ion-input formControlName="fullname" placeholder="Full name"></ion-input>
+        </ion-item>
+        <div class="error" *ngIf="form.get('fullname')?.touched && form.get('fullname')?.invalid"><small>Full name is required.</small></div>
+
+        <ion-item lines="none">
+          <ion-input formControlName="username" placeholder="Username"></ion-input>
+        </ion-item>
+        <div class="error" *ngIf="form.get('username')?.touched && form.get('username')?.invalid"><small>Username is required.</small></div>
+
+        <ion-item lines="none">
+          <ion-input formControlName="email" type="email" placeholder="Email"></ion-input>
+        </ion-item>
+        <div class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid"><small>Valid email required.</small></div>
+
+        <div class="password-container">
+          <ion-item lines="none">
+            <ion-input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password"></ion-input>
+          </ion-item>
+        </div>
+        <div class="error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid"><small>Password must be at least 6 characters.</small></div>
+
+        <div class="password-container">
+          <ion-item lines="none">
+            <ion-input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Re-enter password"></ion-input>
+          </ion-item>
+        </div>
+        <div class="error" *ngIf="form.errors?.mismatch && (form.get('confirmPassword')?.touched || form.get('password')?.touched)"><small>Passwords do not match.</small></div>
+
+        <div class="terms-checkbox">
+          <ion-checkbox slot="start" formControlName="acceptedTerms"></ion-checkbox>
+          <label>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</label>
+        </div>
+
+        <ion-button expand="block" class="signup-btn" type="submit" [disabled]="form.invalid">
+          <span>Sign Up</span>
+        </ion-button>
+      </form>
+
+      <div class="divider">
+        <span></span>
+        <p>OR</p>
+        <span></span>
+      </div>
+
+      <ion-button expand="block" class="social-btn fb" (click)="signUpWithFacebook()">
+        <ion-icon name="logo-facebook"></ion-icon>
+        Continue with Facebook
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" class="social-btn google" (click)="signUpWithGoogle()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+        Continue with Google
+      </ion-button>
+
+      <p class="login-inline">Have an account? <a (click)="goToLogin()">Log in</a></p>
+    </div>
+  </div>
+</ion-content>

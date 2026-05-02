@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Help & Support</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h3>FAQs</h3>
+  <ion-list>
+    <ion-item *ngFor="let f of faqs">
+      <ion-label>
+        <h4>{{ f.q }}</h4>
+        <p>{{ f.a }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <h3>Contact Support</h3>
+  <ion-item>
+    <ion-label position="stacked">Name</ion-label>
+    <ion-input [(ngModel)]="contact.name"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Email</ion-label>
+    <ion-input [(ngModel)]="contact.email"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-label position="stacked">Message</ion-label>
+    <ion-textarea [(ngModel)]="contact.message"></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="block" (click)="submitContact()">Send Message</ion-button>
+</ion-content>

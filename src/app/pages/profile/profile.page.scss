@@ -1,0 +1,298 @@
+/* My Profile — Full Settings Design */
+
+:root {
+  --primary-coral: #ff6b6b;
+  --coral-light: #ff8787;
+  --coral-dark: #ee5a5a;
+}
+
+ion-content {
+  --background: #f7f7f9 !important;
+}
+
+ion-content::part(scroll) {
+  background: #f7f7f9;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+ion-header ion-toolbar {
+  --background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%) !important;
+  --color: #fff !important;
+  --border-width: 0 !important;
+
+  ion-title {
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  ion-back-button {
+    --color: #fff !important;
+    --icon-font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+/* ── Profile Card ──────────────────────────────────────── */
+.profile-card {
+  position: relative;
+  max-width: 480px;
+  margin: 28px auto 8px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 40px 36px 32px;
+  box-shadow:
+    0 8px 32px rgba(255, 107, 107, 0.12),
+    0 2px 8px rgba(255, 107, 107, 0.06);
+  text-align: center;
+  animation: slideUp 0.45s ease-out;
+  border: 1.5px solid rgba(255, 107, 107, 0.1);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff6b6b 0%, #ff8787 50%, #ff6b6b 100%);
+  }
+}
+
+/* ── Avatar ────────────────────────────────────────────── */
+.avatar {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+  padding: 4px;
+  box-shadow:
+    0 10px 28px rgba(255, 107, 107, 0.25),
+    0 0 0 8px rgba(255, 107, 107, 0.07);
+  cursor: pointer;
+  animation: fadeIn 0.5s ease-out 0.15s both;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    display: block;
+    transition: opacity 0.2s ease;
+  }
+
+  &:active img {
+    opacity: 0.8;
+  }
+}
+
+.avatar-edit-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+
+  ion-icon {
+    color: #fff;
+    font-size: 14px;
+  }
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.6px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeIn 0.5s ease-out 0.25s both;
+}
+
+.email {
+  font-size: 14px;
+  color: #999;
+  margin: 0;
+  font-weight: 500;
+  animation: fadeIn 0.5s ease-out 0.3s both;
+}
+
+/* ── Section Label ──────────────────────────────────────── */
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 20px 20px 8px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── Settings Group ─────────────────────────────────────── */
+.settings-group {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 480px;
+  margin: 0 auto 4px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ── Settings Item ──────────────────────────────────────── */
+.settings-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  gap: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  position: relative;
+
+  & + .settings-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 62px;
+    right: 0;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &:active {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  &.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  &.danger .settings-title {
+    color: #ef4444;
+  }
+}
+
+/* ── Settings Icon ──────────────────────────────────────── */
+.settings-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 18px;
+    color: #fff;
+  }
+
+  &.coral  { background: linear-gradient(135deg, #ff6b6b, #ff8787); }
+  &.purple { background: linear-gradient(135deg, #a78bfa, #8b5cf6); }
+  &.blue   { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+  &.orange { background: linear-gradient(135deg, #fb923c, #f97316); }
+  &.gray   { background: linear-gradient(135deg, #9ca3af, #6b7280); }
+  &.red    { background: linear-gradient(135deg, #f87171, #ef4444); }
+}
+
+/* ── Settings Content ───────────────────────────────────── */
+.settings-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.settings-value {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-arrow {
+  color: #ccc;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ── Toggle override ────────────────────────────────────── */
+ion-toggle {
+  padding: 0;
+  --handle-width: 22px;
+  --handle-height: 22px;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: #ccc;
+  font-weight: 500;
+  padding: 24px 0 32px;
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 576px) {
+  .profile-card {
+    margin: 20px 16px 8px;
+    padding: 36px 28px 28px;
+    border-radius: 22px;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+  }
+
+  h2 { font-size: 22px; }
+
+  .settings-group {
+    margin-left: 16px;
+    margin-right: 16px;
+    border-radius: 16px;
+  }
+
+  .section-label {
+    padding-left: 16px;
+  }
+}
+
+/* ── Reduced Motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .profile-card, .avatar, h2, .email { animation: none; }
+}

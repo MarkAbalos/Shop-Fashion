@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      My Orders
+      <span class="title-count" *ngIf="orders.length > 0">{{ orders.length }}</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="orders-content">
+  <div class="orders-wrapper">
+
+    <!-- Empty State -->
+    <div *ngIf="orders.length === 0" class="empty-state">
+      <div class="empty-icon-wrap">
+        <ion-icon name="bag-outline" class="empty-bag"></ion-icon>
+      </div>
+      <h2 class="empty-title">No Orders Yet</h2>
+      <p class="empty-sub">Looks like you haven't placed any orders. Start shopping!</p>
+      <ion-button class="browse-btn" routerLink="/home">
+        <ion-icon name="storefront-outline" slot="start"></ion-icon>
+        Browse Products
+      </ion-button>
+    </div>
+
+    <!-- Orders List -->
+    <div *ngIf="orders.length > 0">
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <span class="item-count">{{ orders.length }} order{{ orders.length !== 1 ? 's' : '' }}</span>
+        <div class="sort-chips">
+          <span class="chip" [class.active]="activeFilter === 'all'"      (click)="filterOrders('all')">All</span>
+          <span class="chip" [class.active]="activeFilter === 'pending'"   (click)="filterOrders('pending')">Pending</span>
+          <span class="chip" [class.active]="activeFilter === 'completed'" (click)="filterOrders('completed')">Completed</span>
+        </div>
+      </div>
+
+      <!-- Order Cards -->
+      <div class="order-list">
+        <div class="order-card" *ngFor="let o of filteredOrders" (click)="viewOrder(o)">
+
+          <div class="order-card-header">
+            <div class="order-id-wrap">
+              <ion-icon name="receipt-outline" class="order-icon"></ion-icon>
+              <span class="order-id">Order #{{ o.id }}</span>
+            </div>
+            <span class="status-badge" [ngClass]="(o.status || 'pending').toLowerCase()">
+              {{ o.status || 'Pending' }}
+            </span>
+          </div>
+
+          <div class="order-card-body">
+            <div class="order-meta">
+              <span class="meta-item">
+                <ion-icon name="calendar-outline"></ion-icon>
+                {{ o.date }}
+              </span>
+              <span class="meta-item">
+                <ion-icon name="cube-outline"></ion-icon>
+                {{ o.itemCount || 1 }} item{{ (o.itemCount || 1) !== 1 ? 's' : '' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="order-card-footer">
+            <span class="order-total">₱{{ o.total | number }}</span>
+            <span class="view-link">
+              View Details
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,64 @@
+<ion-content class="login-page" fullscreen>
+  <div class="background-gradient"></div>
+
+  <div class="login-wrapper">
+    <div class="login-container animate-fadein">
+      <div class="logo-section">
+        <img src="assets/images/logoo.png" alt="ShoFashion Logo" class="app-logo" />
+        <h1 class="logo-text">ShoFashion</h1>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="login()">
+        <ion-item lines="none">
+          <ion-input
+            formControlName="email"
+            type="email"
+            placeholder="Email"
+             autocomplete="off"
+          ></ion-input>
+        </ion-item>
+        <div class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          <small *ngIf="form.get('email')?.errors?.required">Email is required.</small>
+          <small *ngIf="form.get('email')?.errors?.email">Enter a valid email.</small>
+        </div>
+
+        <ion-item lines="none">
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Password"
+              autocomplete="new-password"
+          ></ion-input>
+        </ion-item>
+        <div class="error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+          <small *ngIf="form.get('password')?.errors?.required">Password is required.</small>
+          <small *ngIf="form.get('password')?.errors?.minlength">Password must be at least 6 characters.</small>
+        </div>
+
+        <ion-button expand="block" class="login-btn" type="submit" [disabled]="form.invalid">
+          <span>Log in</span>
+        </ion-button>
+      </form>
+
+      <div class="divider">
+        <span></span>
+        <p>OR</p>
+        <span></span>
+      </div>
+
+      <ion-button expand="block" fill="outline" class="social-btn google" (click)="loginWithGoogle()">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+        Continue with Google
+      </ion-button>
+
+      <ion-button expand="block" class="social-btn fb" (click)="loginWithFacebook()">
+        <ion-icon name="logo-facebook"></ion-icon>
+        Continue with Facebook
+      </ion-button>
+
+      <p class="forgot" (click)="forgotPassword()">Forgot password?</p>
+
+      <p class="signup-inline">Create an account? <a (click)="goToSignup()">Sign up</a></p>
+    </div>
+  </div>
+</ion-content>

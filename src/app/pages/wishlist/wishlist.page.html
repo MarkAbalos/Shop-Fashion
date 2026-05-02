@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      Wishlist
+      <span class="title-count" *ngIf="wishlist.length > 0">{{ wishlist.length }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="clearAll()" *ngIf="wishlist.length > 0" class="clear-btn">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="wishlist-content">
+
+  <!-- ── Empty State ── -->
+  <div *ngIf="wishlist.length === 0" class="empty-state">
+    <div class="empty-icon-wrap">
+      <ion-icon name="heart-outline" class="empty-heart"></ion-icon>
+    </div>
+    <h2 class="empty-title">Your wishlist is empty</h2>
+    <p class="empty-sub">Save items you love and come back to them anytime.</p>
+    <ion-button class="browse-btn" routerLink="/home">
+      <ion-icon name="storefront-outline" slot="start"></ion-icon>
+      Browse Products
+    </ion-button>
+  </div>
+
+  <!-- ── Wishlist Content ── -->
+  <div *ngIf="wishlist.length > 0" class="wishlist-wrapper">
+
+    <!-- Sort / Filter Bar -->
+    <div class="filter-bar">
+      <span class="item-count">{{ wishlist.length }} {{ wishlist.length === 1 ? 'item' : 'items' }} saved</span>
+      <div class="sort-chips">
+        <button class="chip" [class.active]="sortBy === 'recent'" (click)="setSort('recent')">Recent</button>
+        <button class="chip" [class.active]="sortBy === 'price-asc'" (click)="setSort('price-asc')">Price ↑</button>
+        <button class="chip" [class.active]="sortBy === 'price-desc'" (click)="setSort('price-desc')">Price ↓</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+      <div class="product-card" *ngFor="let item of sortedWishlist">
+
+        <!-- Thumbnail -->
+        <div class="card-img-wrap" (click)="openProduct(item)">
+          <img [src]="item.selectedImage" [alt]="item.name" class="card-img">
+          <!-- Remove / Heart button -->
+          <button class="heart-btn" (click)="remove(item); $event.stopPropagation()" title="Remove from wishlist">
+            <ion-icon name="heart"></ion-icon>
+          </button>
+          <!-- Discount badge -->
+          <span class="discount-badge" *ngIf="item.oldPrice">
+            -{{ getDiscount(item) }}%
+          </span>
+        </div>
+
+        <!-- Info -->
+        <div class="card-info" (click)="openProduct(item)">
+          <p class="card-name">{{ item.name }}</p>
+          <div class="price-row">
+            <span class="card-price">₱{{ item.price | number }}</span>
+            <span class="card-old-price" *ngIf="item.oldPrice">₱{{ item.oldPrice | number }}</span>
+          </div>
+        </div>
+
+        <!-- Add to Cart -->
+        <button class="add-cart-btn" (click)="addToCart(item)">
+          <ion-icon name="cart-outline"></ion-icon>
+          Add to Cart
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,523 @@
+/* 🌈 Fullscreen Plain Background */
+.login-page {
+  --background: linear-gradient(180deg, #ff5f96 0%, #8b1c48 100%);
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: -webkit-fill-available;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff; /* clean white background */
+  overflow: hidden;
+  overflow-x: hidden;
+}
+
+/* 💕 Remove Gradient Layer (optional keep if you want to hide instead of delete) */
+.background-gradient {
+  display: none;
+}
+
+/* 📱 Center Wrapper */
+.login-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: max(env(safe-area-inset-top), 1.5rem) max(env(safe-area-inset-right), 1.5rem) 
+           max(env(safe-area-inset-bottom), 1.5rem) max(env(safe-area-inset-left), 1.5rem);
+  box-sizing: border-box;
+}
+
+/* 🩷 Login Card */
+.login-container {
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: clamp(12px, 3vw, 16px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: clamp(1.2rem, 4vw, 2rem);
+  width: 100%;
+  max-width: clamp(300px, 90vw, 380px);
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: all 0.4s ease-in-out;
+  box-sizing: border-box;
+}
+
+/* ✨ Hover effect — soft lift */
+.login-container:hover {
+  transform: translateY(-5px);
+}
+
+/* ✨ Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🩷 Logo Section */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(1rem, 3vw, 1.5rem);
+}
+
+.logo-section .app-logo {
+  width: clamp(60px, 18vw, 90px);
+  height: clamp(60px, 18vw, 90px);
+  object-fit: contain;
+  margin-bottom: clamp(0.3rem, 1vw, 0.5rem);
+}
+
+.logo-section .logo-text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: #d6336c;
+  margin: 0;
+  font-size: clamp(32px, 8vw, 48px);
+  line-height: 1.2;
+}
+
+/* 📝 Form Items */
+ion-item {
+  --background: transparent;
+  --border-color: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  --min-height: auto;
+  margin-bottom: clamp(0.3rem, 1vw, 0.5rem);
+  width: 100%;
+}
+
+/* 📝 Inputs */
+ion-input {
+  --background: #fafafa;
+  --color: #262626;
+  --padding-start: clamp(10px, 2.5vw, 12px);
+  --padding-end: clamp(10px, 2.5vw, 12px);
+  border: 1px solid #dbdbdb;
+  border-radius: clamp(6px, 1.5vw, 8px);
+  margin-bottom: clamp(0.5rem, 1.5vw, 0.8rem);
+  padding: clamp(0.5rem, 1.2vw, 0.6rem);
+  font-size: clamp(14px, 3.5vw, 15px);
+  height: clamp(42px, 10vw, 48px);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+ion-input:focus-within {
+  border-color: #d6336c;
+  box-shadow: 0 0 0 3px rgba(214, 51, 108, 0.1);
+}
+
+/* Password Container with Toggle */
+.password-container {
+  position: relative;
+  width: 100%;
+}
+
+.password-container ion-item {
+  width: 100%;
+}
+
+.password-container ion-input {
+  width: 100%;
+  --padding-end: clamp(40px, 10vw, 48px);
+}
+
+/* 👁️ Toggle Password Icon */
+.toggle-password {
+  position: absolute;
+  right: clamp(12px, 3vw, 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #8e8e8e;
+  font-size: clamp(18px, 4.5vw, 20px);
+  z-index: 10;
+  transition: color 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggle-password:hover {
+  color: #262626;
+}
+
+.toggle-password:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* ❌ Error Messages */
+.error {
+  text-align: left;
+  margin: clamp(-0.4rem, -1vw, -0.5rem) 0 clamp(0.5rem, 1.5vw, 0.8rem) 0;
+  padding: 0 clamp(0.3rem, 1vw, 0.5rem);
+}
+
+.error small {
+  color: #ed4956;
+  font-size: clamp(11px, 2.8vw, 12px);
+  display: block;
+  line-height: 1.4;
+}
+
+/* 🔘 Login Button */
+.login-btn {
+  --background: linear-gradient(180deg, #ff5f96 0%, #8b1c48 100%);
+  --color: #fff;
+  border-radius: clamp(6px, 1.5vw, 8px);
+  margin-top: clamp(0.3rem, 1vw, 0.5rem);
+  text-transform: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  height: clamp(42px, 10vw, 44px);
+  font-size: clamp(14px, 3.5vw, 15px);
+  width: 100%;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(214, 51, 108, 0.4);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+.login-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 💫 Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(0.8rem, 2vw, 1rem) 0;
+  color: #8e8e8e;
+  font-size: clamp(13px, 3.2vw, 14px);
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: #dbdbdb;
+  margin: 0 clamp(8px, 2vw, 10px);
+}
+
+.divider p {
+  margin: 0;
+  padding: 0 clamp(8px, 2vw, 10px);
+  white-space: nowrap;
+}
+
+/* 🌐 Social Buttons */
+.social-btn {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  margin-bottom: 0.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  height: 44px;
+  text-transform: none;
+}
+
+.social-btn ion-icon,
+.social-btn img {
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+}
+
+.social-btn.fb {
+  --background: #1877f2;
+  --color: white;
+  background-color: #1877f2;
+  color: white;
+}
+
+.social-btn.google {
+  --background: white;
+  --color: #444;
+  background-color: white;
+  border: 1px solid #ddd;
+  color: #444;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 🔗 Forgot Password */
+.forgot {
+  color: #00376b;
+  font-size: clamp(13px, 3.2vw, 14px);
+  margin-top: clamp(0.8rem, 2vw, 1rem);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* 🩷 Inline Sign-up Text */
+.signup-inline {
+  font-size: clamp(13px, 3.2vw, 14px);
+  color: #8e8e8e;
+  margin-top: clamp(0.8rem, 2vw, 1rem);
+  line-height: 1.5;
+}
+
+.signup-inline a {
+  color: #e1306c;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.signup-inline a:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Extra Small Devices (Portrait Phones, < 375px) */
+@media (max-width: 374px) {
+  .login-wrapper {
+    padding: 12px 8px;
+  }
+
+  .login-container {
+    padding: 14px 12px;
+    border-radius: 12px;
+    max-width: 95%;
+  }
+
+  .logo-section .logo-text {
+    font-size: 28px;
+  }
+
+  .logo-section .app-logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  ion-input {
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .login-btn,
+  .social-btn {
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .error small {
+    font-size: 10px;
+  }
+
+  .toggle-password {
+    font-size: 16px;
+    right: 10px;
+  }
+}
+
+/* Small Devices (Landscape Phones, 375px - 575px) */
+@media (min-width: 375px) and (max-width: 575px) {
+  .login-container {
+    max-width: 340px;
+    padding: 1.3rem;
+  }
+
+  .logo-section .logo-text {
+    font-size: 36px;
+  }
+}
+
+/* Medium Devices (Tablets, 576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .login-container {
+    max-width: 360px;
+    padding: 1.6rem;
+  }
+
+  .logo-section .logo-text {
+    font-size: 42px;
+  }
+
+  ion-input {
+    height: 46px;
+  }
+
+  .login-btn,
+  .social-btn {
+    height: 46px;
+  }
+}
+
+/* Large Devices (Tablets, 768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .login-container {
+    max-width: 380px;
+    padding: 1.8rem;
+  }
+
+  .logo-section .logo-text {
+    font-size: 44px;
+  }
+
+  ion-input {
+    height: 48px;
+  }
+
+  .login-btn,
+  .social-btn {
+    height: 46px;
+  }
+}
+
+/* Extra Large Devices (Desktops, ≥ 992px) */
+@media (min-width: 992px) {
+  .login-container {
+    max-width: 400px;
+    padding: 2rem;
+  }
+
+  .logo-section .logo-text {
+    font-size: 48px;
+  }
+
+  ion-input {
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .login-btn,
+  .social-btn {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+
+/* Landscape Orientation (Short Screens) */
+@media (max-height: 600px) and (orientation: landscape) {
+  .login-page {
+    align-items: flex-start;
+  }
+
+  .login-wrapper {
+    padding: 8px 16px;
+  }
+
+  .login-container {
+    margin: 8px 0;
+    padding: 12px 16px;
+  }
+
+  .logo-section {
+    margin-bottom: 8px;
+  }
+
+  .logo-section .app-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .logo-section .logo-text {
+    font-size: 28px;
+  }
+
+  ion-input {
+    height: 38px;
+    margin-bottom: 0.5rem;
+  }
+
+  .login-btn,
+  .social-btn {
+    height: 38px;
+  }
+
+  .divider {
+    margin: 0.5rem 0;
+  }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+  .social-btn:hover,
+  .login-btn:hover,
+  .login-container:hover {
+    transform: none;
+  }
+
+  .toggle-password {
+    padding: 8px;
+    margin: -8px;
+  }
+
+  /* Larger touch targets */
+  .forgot,
+  .signup-inline a {
+    padding: 4px 0;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .login-container,
+  .login-btn,
+  .social-btn,
+  .toggle-password {
+    animation: none;
+    transition: none;
+  }
+
+  .login-container {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes fadeIn {
+    from, to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .login-container {
+    border-width: 0.5px;
+  }
+
+  ion-input {
+    border-width: 0.5px;
+  }
+}

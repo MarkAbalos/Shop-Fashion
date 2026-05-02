@@ -1,0 +1,154 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+    <div class="avatar" (click)="changePhoto()">
+      <img [src]="userProfile.avatar" alt="avatar" />
+      <div class="avatar-edit-badge">
+        <ion-icon name="camera"></ion-icon>
+      </div>
+    </div>
+    <h2>{{ userProfile.name }}</h2>
+    <p class="email">{{ userProfile.email }}</p>
+  </div>
+
+  <!-- ACCOUNT SETTINGS -->
+  <div class="section-label">Account</div>
+  <div class="settings-group">
+
+    <div class="settings-item" (click)="editName()">
+      <div class="settings-icon coral">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Full Name</span>
+        <span class="settings-value">{{ userProfile.name }}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-arrow"></ion-icon>
+    </div>
+
+    <div class="settings-item" (click)="editEmail()">
+      <div class="settings-icon coral">
+        <ion-icon name="mail-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Email</span>
+        <span class="settings-value">{{ userProfile.email }}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-arrow"></ion-icon>
+    </div>
+
+    <div class="settings-item" (click)="changePhoto()">
+      <div class="settings-icon coral">
+        <ion-icon name="camera-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Profile Photo</span>
+        <span class="settings-value">Tap to change</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-arrow"></ion-icon>
+    </div>
+
+    <div class="settings-item" (click)="changePassword()">
+      <div class="settings-icon coral">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Password</span>
+        <span class="settings-value">••••••••</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-arrow"></ion-icon>
+    </div>
+
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="section-label">Notifications</div>
+  <div class="settings-group">
+
+    <div class="settings-item">
+      <div class="settings-icon purple">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Push Notifications</span>
+        <span class="settings-value">{{ notificationsEnabled ? 'On' : 'Off' }}</span>
+      </div>
+      <ion-toggle
+        [checked]="notificationsEnabled"
+        (ionChange)="toggleNotifications($event)"
+        color="success">
+      </ion-toggle>
+    </div>
+
+    <div class="settings-item" [class.disabled]="!notificationsEnabled">
+      <div class="settings-icon blue">
+        <ion-icon name="cube-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Order Updates</span>
+        <span class="settings-value">Shipping &amp; delivery</span>
+      </div>
+      <ion-toggle
+        [(ngModel)]="orderUpdatesEnabled"
+        [disabled]="!notificationsEnabled"
+        color="success">
+      </ion-toggle>
+    </div>
+
+    <div class="settings-item" [class.disabled]="!notificationsEnabled">
+      <div class="settings-icon orange">
+        <ion-icon name="pricetag-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Promo &amp; Sales</span>
+        <span class="settings-value">Deals &amp; offers</span>
+      </div>
+      <ion-toggle
+        [(ngModel)]="promoAlertsEnabled"
+        [disabled]="!notificationsEnabled"
+        color="success">
+      </ion-toggle>
+    </div>
+
+  </div>
+
+  <!-- ACCOUNT ACTIONS -->
+  <div class="section-label">Account Actions</div>
+  <div class="settings-group">
+
+    <div class="settings-item" (click)="logout()">
+      <div class="settings-icon gray">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Log Out</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-arrow"></ion-icon>
+    </div>
+
+    <div class="settings-item danger" (click)="deleteAccount()">
+      <div class="settings-icon red">
+        <ion-icon name="trash-outline"></ion-icon>
+      </div>
+      <div class="settings-content">
+        <span class="settings-title">Delete Account</span>
+        <span class="settings-value">Permanently erase all data</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="settings-arrow"></ion-icon>
+    </div>
+
+  </div>
+
+  <div class="footer-note">ShoFashion v1.0.0</div>
+
+</ion-content>

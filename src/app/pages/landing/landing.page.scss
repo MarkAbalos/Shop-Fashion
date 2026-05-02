@@ -1,0 +1,41 @@
+ion-content.landing-page {
+  --background: linear-gradient(180deg, #ff5f96 0%, #8b1c48 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  text-align: center;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.logo-text {
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+/* 📱 Responsive for smaller screens */
+@media (max-width: 480px) {
+  .logo-text {
+    font-size: 2rem;
+  }
+  .tagline {
+    font-size: 0.9rem;
+  }
+}

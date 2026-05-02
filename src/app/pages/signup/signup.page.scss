@@ -1,0 +1,592 @@
+/* Signup — Fully Responsive styles for ShoFashion */
+
+:root {
+  --sf-bg-1: #ff7aa0;
+  --sf-bg-2: #ff4d7e;
+  --sf-accent: #d6336c;
+  --primary-pink: #d6336c;
+  --button-blue: #d6336c;
+}
+
+/* Base Page Styles */
+.signup-page {
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(env(safe-area-inset-top), 16px) max(env(safe-area-inset-right), 16px) 
+           max(env(safe-area-inset-bottom), 16px) max(env(safe-area-inset-left), 16px);
+  background: linear-gradient(135deg, #d6336c 0%, #b82959 100%) !important;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Force background on ion-content */
+ion-content.signup-page {
+  --background: linear-gradient(135deg, #d6336c 0%, #b82959 100%) !important;
+}
+
+.signup-page::before {
+  content: '';
+  position: absolute;
+  inset: -8% -10%;
+  z-index: 0;
+  background: radial-gradient(circle at 12% 20%, rgba(255, 122, 160, 0.08), transparent 10%),
+    radial-gradient(circle at 86% 86%, rgba(255, 77, 126, 0.08), transparent 12%);
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+.signup-wrapper {
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Signup Container */
+.signup-container {
+  width: 100%;
+  max-width: clamp(300px, 90vw, 460px);
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: clamp(12px, 3vw, 20px);
+  padding: clamp(20px, 5vw, 40px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+  position: relative;
+  animation: cardFadeIn 0.6s ease forwards;
+  box-sizing: border-box;
+  margin: auto;
+}
+
+/* Logo Section */
+.logo-section {
+  margin-bottom: clamp(16px, 4vw, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 8px);
+}
+
+.app-logo {
+  width: clamp(50px, 15vw, 80px);
+  height: auto;
+  margin-bottom: clamp(4px, 1.5vw, 8px);
+}
+
+.logo-text {
+  font-weight: 700;
+  color: #d6336c !important;
+  margin: 0;
+  font-size: clamp(24px, 7vw, 36px);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+/* Form layout */
+.signup-container form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2.5vw, 12px);
+  width: 100%;
+  margin-bottom: clamp(8px, 2vw, 12px);
+}
+
+.signup-container ion-item {
+  --background: transparent;
+  --border-color: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  --min-height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.signup-container ion-input {
+  --background: #f5f5f5;
+  --color: #333;
+  --padding-start: clamp(12px, 3vw, 16px);
+  --padding-end: clamp(12px, 3vw, 16px);
+  --placeholder-color: #999;
+  --placeholder-opacity: 1;
+  border: 1px solid #e0e0e0;
+  border-radius: clamp(8px, 2vw, 10px);
+  font-size: clamp(14px, 3.5vw, 15px);
+  height: clamp(44px, 11vw, 50px);
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.signup-container ion-input:focus-within {
+  --background: #fff;
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 0 3px rgba(214, 51, 108, 0.1);
+}
+
+/* Password Container with Toggle */
+.password-container {
+  position: relative;
+  width: 100%;
+}
+
+.password-container ion-item {
+  width: 100%;
+}
+
+.password-container ion-input {
+  width: 100%;
+  --padding-end: clamp(40px, 10vw, 48px);
+}
+
+.toggle-icon {
+  position: absolute;
+  right: clamp(12px, 3vw, 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(18px, 4.5vw, 20px);
+  color: #666;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggle-icon:hover {
+  color: #333;
+}
+
+.toggle-icon:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Terms Checkbox */
+.terms-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 2vw, 10px);
+  justify-content: flex-start;
+  text-align: left;
+  margin: clamp(6px, 1.5vw, 8px) 0;
+  padding: 0 clamp(2px, 0.5vw, 4px);
+}
+
+.terms-checkbox ion-checkbox {
+  --size: clamp(18px, 4.5vw, 20px);
+  --checkbox-background-checked: var(--primary-pink);
+  --border-color: #ccc;
+  --border-color-checked: var(--primary-pink);
+  margin: 2px 0 0 0;
+  flex-shrink: 0;
+}
+
+.terms-checkbox label {
+  font-size: clamp(12px, 3vw, 13px);
+  color: #666;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  flex: 1;
+}
+
+.terms-checkbox a {
+  color: var(--sf-accent);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.terms-checkbox a:hover {
+  text-decoration: underline;
+}
+
+/* Sign Up Button */
+.signup-btn {
+  --background: #d6336c;
+  --background-activated: #b82959;
+  --background-hover: #c22e62;
+  --color: #fff;
+  --border-radius: clamp(8px, 2vw, 10px);
+  --box-shadow: 0 4px 12px rgba(214, 51, 108, 0.3);
+  --padding-top: 0;
+  --padding-bottom: 0;
+  border-radius: clamp(8px, 2vw, 10px);
+  font-weight: 600;
+  height: clamp(44px, 11vw, 50px);
+  font-size: clamp(14px, 3.5vw, 16px);
+  text-transform: none;
+  margin-top: clamp(4px, 1.5vw, 8px);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.signup-btn::part(native) {
+  background: linear-gradient(135deg, #d6336c 0%, #b82959 100%);
+  border-radius: clamp(8px, 2vw, 10px);
+}
+
+.signup-btn:hover {
+  transform: translateY(-2px);
+  --box-shadow: 0 6px 16px rgba(214, 51, 108, 0.4);
+}
+
+.signup-btn:active {
+  transform: translateY(0);
+}
+
+.signup-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2.5vw, 12px);
+  color: #999;
+  font-size: clamp(13px, 3.2vw, 14px);
+  margin: clamp(12px, 3vw, 16px) 0;
+}
+
+.divider span {
+  flex: 1;
+  height: 1px;
+  background: #e0e0e0;
+}
+
+.divider p {
+  margin: 0;
+  padding: 0 clamp(4px, 1.5vw, 8px);
+  white-space: nowrap;
+}
+
+/* Social Buttons */
+.social-btn {
+  width: 100%;
+  border-radius: clamp(8px, 2vw, 10px);
+  font-size: clamp(14px, 3.5vw, 15px);
+  font-weight: 600;
+  height: clamp(44px, 11vw, 50px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 10px);
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  text-transform: none;
+  margin-bottom: clamp(8px, 2vw, 10px);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+}
+
+.social-btn:active {
+  transform: translateY(0);
+}
+
+.social-btn.fb {
+  --background: #1877f2;
+  --color: #fff;
+  background: #1877f2;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.2);
+}
+
+.social-btn.fb:hover {
+  box-shadow: 0 6px 16px rgba(24, 119, 242, 0.3);
+}
+
+.social-btn.google {
+  --background: #fff;
+  --color: #444;
+  background: #fff;
+  color: #444;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.social-btn.google:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.social-btn img,
+.social-btn ion-icon {
+  width: clamp(18px, 4.5vw, 20px);
+  height: clamp(18px, 4.5vw, 20px);
+  font-size: clamp(18px, 4.5vw, 20px);
+  flex-shrink: 0;
+}
+
+/* Login Inline */
+.login-inline {
+  font-size: clamp(13px, 3.2vw, 14px);
+  color: #666;
+  margin-top: clamp(12px, 3vw, 16px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.login-inline a {
+  color: #d6336c !important;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.login-inline a:hover {
+  text-decoration: underline;
+}
+
+/* Error Messages */
+.error {
+  text-align: left;
+  margin: clamp(-6px, -1.5vw, -8px) 0 clamp(2px, 1vw, 4px) clamp(2px, 1vw, 4px);
+}
+
+.error small {
+  color: #e74c3c;
+  font-size: clamp(11px, 2.8vw, 12px);
+  display: block;
+  line-height: 1.4;
+}
+
+/* Accessibility */
+.signup-container a:focus,
+.signup-container button:focus,
+.signup-container ion-button:focus {
+  outline: 2px solid rgba(255, 38, 97, 0.4);
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Extra Small Devices (Portrait Phones, < 375px) */
+@media (max-width: 374px) {
+  .signup-page {
+    padding: 12px 8px;
+  }
+
+  .signup-container {
+    padding: 16px 14px;
+    border-radius: 12px;
+  }
+
+  .logo-text {
+    font-size: 22px;
+  }
+
+  .signup-container form {
+    gap: 8px;
+  }
+
+  .signup-btn,
+  .social-btn {
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .signup-container ion-input {
+    height: 42px;
+    font-size: 13px;
+  }
+
+  .terms-checkbox label {
+    font-size: 11px;
+  }
+}
+
+/* Small Devices (Landscape Phones, 375px - 575px) */
+@media (min-width: 375px) and (max-width: 575px) {
+  .signup-container {
+    max-width: 340px;
+    padding: 20px 18px;
+  }
+
+  .logo-text {
+    font-size: 26px;
+  }
+}
+
+/* Medium Devices (Tablets, 576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .signup-container {
+    max-width: 420px;
+    padding: 28px 24px;
+  }
+
+  .logo-text {
+    font-size: 30px;
+  }
+
+  .signup-container form {
+    gap: 12px;
+  }
+}
+
+/* Large Devices (Tablets, 768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .signup-container {
+    max-width: 460px;
+    padding: 32px 28px;
+  }
+
+  .logo-text {
+    font-size: 32px;
+  }
+
+  .signup-container ion-input {
+    font-size: 15px;
+    height: 48px;
+  }
+
+  .signup-btn,
+  .social-btn {
+    height: 48px;
+    font-size: 15px;
+  }
+}
+
+/* Extra Large Devices (Desktops, 992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .signup-container {
+    max-width: 480px;
+    padding: 36px 32px;
+  }
+
+  .logo-text {
+    font-size: 34px;
+  }
+
+  .signup-container form {
+    gap: 14px;
+  }
+
+  .signup-container ion-input {
+    height: 50px;
+  }
+
+  .signup-btn,
+  .social-btn {
+    height: 50px;
+  }
+}
+
+/* XXL Devices (Large Desktops, ≥ 1200px) */
+@media (min-width: 1200px) {
+  .signup-container {
+    max-width: 500px;
+    padding: 40px 40px;
+  }
+
+  .logo-text {
+    font-size: 36px;
+  }
+
+  .signup-container form {
+    gap: 14px;
+  }
+}
+
+/* Landscape Orientation */
+@media (max-height: 600px) and (orientation: landscape) {
+  .signup-page {
+    padding: 8px 16px;
+    align-items: flex-start;
+  }
+
+  .signup-container {
+    margin: 8px 0;
+    padding: 16px 20px;
+  }
+
+  .logo-section {
+    margin-bottom: 12px;
+  }
+
+  .app-logo {
+    width: 50px;
+  }
+
+  .logo-text {
+    font-size: 24px;
+  }
+
+  .signup-container form {
+    gap: 8px;
+  }
+
+  .signup-btn,
+  .social-btn {
+    height: 40px;
+  }
+
+  .signup-container ion-input {
+    height: 40px;
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .signup-container {
+    border-width: 0.5px;
+  }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+  .social-btn:hover,
+  .signup-btn:hover {
+    transform: none;
+  }
+
+  .toggle-icon {
+    padding: 8px;
+    margin: -8px;
+  }
+
+  .terms-checkbox label {
+    padding: 4px 0;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .signup-container,
+  .signup-btn,
+  .social-btn,
+  .toggle-icon {
+    animation: none;
+    transition: none;
+  }
+
+  .signup-container {
+    opacity: 1;
+    transform: none;
+  }
+}
